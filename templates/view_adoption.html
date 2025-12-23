@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Adoption Requests</h2>
+
+<form method="GET">
+    Filter by Status:
+    <select name="status">
+        <option value="">All</option>
+        <option value="Pending" {% if selected_status=='Pending' %}selected{% endif %}>Pending</option>
+        <option value="Approved" {% if selected_status=='Approved' %}selected{% endif %}>Approved</option>
+        <option value="Rejected" {% if selected_status=='Rejected' %}selected{% endif %}>Rejected</option>
+    </select>
+    <button type="submit">Search</button>
+</form>
+
+<br>
+
+<table border="1">
+    <tr>
+        <th>Child</th>
+        <th>Adopter</th>
+        <th>Date</th>
+        <th>Status</th>
+        <th>Action</th>
+    </tr>
+
+    {% for a in adoptions %}
+    <tr>
+        <td>{{ a.child.name }}</td>
+        <td>{{ a.adopter.name }}</td>
+        <td>{{ a.adoption_date }}</td>
+        <td>{{ a.status }}</td>
+        <td>
+            {% if a.status == 'Pending' %}
+            <a href="/adoption/update/{{ a.id }}/Approved/">Approve</a> |
+            <a href="/adoption/update/{{ a.id }}/Rejected/">Reject</a>
+            {% endif %}
+            {% if a.status == 'Approved' %}
+            | <a href="/adoption/certificate/{{ a.id }}/">Download Certificate</a>
+            {% endif %}
+
+            {% if user.groups.all.0.name == "Admin" %}
+            {% if a.status == 'Pending' %}
+            <a href="/adoption/update/{{ a.id }}/Approved/">Approve</a> |
+            <a href="/adoption/update/{{ a.id }}/Rejected/">Reject</a>
+            {% endif %}
+            {% endif %}
+        </td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="5">No records found</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

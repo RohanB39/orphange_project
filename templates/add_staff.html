@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Add Staff</h2>
+<form method="POST">
+    {% csrf_token %}
+    Name: <input type="text" name="name"><br><br>
+    Role: <input type="text" name="role"><br><br>
+    Contact: <input type="text" name="contact"><br><br>
+    <button type="submit">Add Staff</button>
+</form>
+{% endblock %}

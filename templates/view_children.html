@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<table border="1">
+<tr>
+    <th>Name</th>
+    <th>Age</th>
+    <th>Gender</th>
+</tr>
+{% for child in children %}
+<tr>
+    <td>{{ child.name }}</td>
+    <td>{{ child.age }}</td>
+    <td>{{ child.gender }}</td>
+</tr>
+{% endfor %}
+</table>
+{% endblock %}

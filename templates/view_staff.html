@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Staff List</h2>
+<table border="1">
+<tr>
+    <th>Name</th>
+    <th>Role</th>
+    <th>Contact</th>
+</tr>
+{% for s in staff %}
+<tr>
+    <td>{{ s.name }}</td>
+    <td>{{ s.role }}</td>
+    <td>{{ s.contact }}</td>
+</tr>
+{% endfor %}
+</table>
+{% endblock %}
